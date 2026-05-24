@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บิงโก ทศนิยม 🎯</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --surface2: #f0ede6;
+      --border: #e2ddd6;
+      --text: #1a1714;
+      --text2: #6b6560;
+      --text3: #a09b94;
+      --green-bg: #e8f5e2;
+      --green: #3a7d2c;
+      --green-border: #9dcf88;
+      --amber-bg: #fff4dc;
+      --amber: #8a5a00;
+      --amber-border: #e6c96a;
+      --blue-bg: #e5f0fb;
+      --blue: #1a5fa8;
+      --blue-border: #8ab8e8;
+      --red-bg: #fdeaea;
+      --red: #b32020;
+      --red-border: #e8a0a0;
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    header .title {
+      font-family: 'Mitr', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    header .subtitle {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .mode-tab {
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text2);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mode-tab .badge {
+      font-size: 11px;
+      font-weight: 400;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--surface2);
+      color: var(--text2);
+    }
+
+    .mode-tab.active {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .mode-tab.active .badge {
+      background: rgba(58, 125, 44, 0.15);
+      color: var(--green);
+    }
+
+    .mode-tab:hover:not(.active) {
+      background: var(--surface2);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-card .label {
+      font-size: 11px;
+      color: var(--text3);
+      margin-bottom: 4px;
+    }
+
+    .stat-card .value {
+      font-family: 'Mitr', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      background: var(--border);
+      border-radius: 99px;
+      height: 6px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      min-height: 170px;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+
+    .problem-card.has-problem {
+      border-color: var(--green-border);
+    }
+
+    .problem-num {
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 0.75rem;
+    }
+
+    .problem-text {
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .answer-row {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .answer-label {
+      font-size: 13px;
+      color: var(--text2);
+    }
+
+    .answer-value {
+      font-family: 'Mitr', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .answer-hidden {
+      font-family: 'Mitr', sans-serif;
+      font-size: 22px;
+      color: var(--text3);
+      letter-spacing: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text3);
+      font-size: 15px;
+      padding: 1rem 0;
+    }
+
+    .empty-state .icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:hover { background: var(--surface2); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-draw {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .btn-draw:hover { background: #d6eecb; }
+
+    .btn-reveal {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .btn-reveal:hover { background: #ffe8a0; }
+
+    .btn-reset {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .btn-reset:hover { background: #f8d0d0; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 1rem;
+    }
+
+    .section-label {
+      font-size: 12px;
+      color: var(--text2);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .num-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .num-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text2);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .num-chip:hover { border-color: #b0a898; background: var(--surface2); }
+
+    .num-chip.called {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+      text-decoration: line-through;
+    }
+
+    .finish-state {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+
+    .finish-state .icon { font-size: 36px; display: block; margin-bottom: 8px; }
+    .finish-state p { color: var(--text2); font-size: 15px; }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    @media (max-width: 420px) {
+      header .title { font-size: 1.6rem; }
+      .problem-text { font-size: 15px; }
+      .answer-value { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">🎯 บิงโก ทศนิยม</div>
+      <div class="subtitle">สุ่มโจทย์ปัญหาสำหรับเกมบิงโกในห้องเรียน</div>
+    </header>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-addsub" onclick="switchMode('addsub')">
+        ➕➖ บวก–ลบ ทศนิยม
+        <span class="badge">ป.4–5</span>
+      </button>
+      <button class="mode-tab" id="tab-muldiv" onclick="switchMode('muldiv')">
+        ✖️➗ คูณ–หาร ทศนิยม
+        <span class="badge">ป.5–6</span>
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">โจทย์ที่เรียก</div>
+        <div class="value" id="stat-called">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">เลขที่ถูกขีด</div>
+        <div class="value" id="stat-nums">0/15</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">คงเหลือ</div>
+        <div class="value" id="stat-remain">15</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="problem-card" id="problem-card">
+      <div class="empty-state">
+        <span class="icon">🃏</span>
+        กดปุ่ม "สุ่มโจทย์" เพื่อเริ่มเกม
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-draw" onclick="drawProblem()">🎲 สุ่มโจทย์</button>
+      <button class="btn btn-reveal" id="btn-reveal" onclick="toggleAnswer()" style="display:none">👁 เฉลย</button>
+      <button class="btn btn-reset" onclick="resetGame()">🔄 เริ่มใหม่</button>
+    </div>
+
+    <hr class="divider" />
+    <div class="section-label">ตัวเลขที่ถูกเรียก — คลิกเพื่อขีด ✓</div>
+    <div class="num-grid" id="num-grid"></div>
+
+    <footer>สร้างโดย Claude · บิงโกทศนิยม ป.4–6</footer>
+  </div>
+
+  <script>
+    const NUMS = [0.063, 0.25, 0.35, 0.5, 0.79, 0.96, 1.111, 1.25, 2.97, 3.08, 6.64, 7.25, 13.5, 66.5, 994.2];
+
+    const PROBLEMS = {
+      addsub: [
+        { ans: 0.063, text: "สวนผักมีมะเขือเทศหนัก 0.1 กิโลกรัม แม่ค้าขายไป 0.037 กิโลกรัม เหลือมะเขือเทศกี่กิโลกรัม?" },
+        { ans: 0.25,  text: "นักเรียนมีเชือก 0.38 เมตร ตัดออกไป 0.13 เมตร เหลือเชือกกี่เมตร?" },
+        { ans: 0.35,  text: "ปอซื้อน้ำส้ม 0.5 ลิตร ดื่มไป 0.15 ลิตร เหลือน้ำส้มกี่ลิตร?" },
+        { ans: 0.5,   text: "มีน้ำในแก้ว 0.3 ลิตร เทน้ำเพิ่มอีก 0.2 ลิตร มีน้ำในแก้วทั้งหมดกี่ลิตร?" },
+        { ans: 0.79,  text: "แม่ซื้อแอปเปิ้ล 0.5 กิโลกรัม และซื้อส้มเพิ่มอีก 0.29 กิโลกรัม ซื้อผลไม้ทั้งหมดกี่กิโลกรัม?" },
+        { ans: 0.96,  text: "มีริบบิ้นยาว 1 เมตร ตัดไปใช้งาน 0.04 เมตร เหลือริบบิ้นกี่เมตร?" },
+        { ans: 1.111, text: "มินวิ่งได้ 0.5 กิโลเมตร แล้ววิ่งต่ออีก 0.611 กิโลเมตร วิ่งทั้งหมดกี่กิโลเมตร?" },
+        { ans: 1.25,  text: "มีลวด 0.75 เมตร ซื้อเพิ่มอีก 0.5 เมตร มีลวดทั้งหมดกี่เมตร?" },
+        { ans: 2.97,  text: "แม่มีแป้งสาลี 3 กิโลกรัม ใช้ทำขนมไป 0.03 กิโลกรัม เหลือแป้งกี่กิโลกรัม?" },
+        { ans: 3.08,  text: "นักเรียนมีน้ำ 2.5 ลิตร เติมน้ำเพิ่มอีก 0.58 ลิตร มีน้ำทั้งหมดกี่ลิตร?" },
+        { ans: 6.64,  text: "ถุงข้าวหนัก 5 กิโลกรัม ใส่ข้าวเพิ่มอีก 1.64 กิโลกรัม ถุงข้าวหนักทั้งหมดกี่กิโลกรัม?" },
+        { ans: 7.25,  text: "สายยางยาว 5 เมตร ต่อสายยางเพิ่มอีก 2.25 เมตร สายยางยาวทั้งหมดกี่เมตร?" },
+        { ans: 13.5,  text: "มีผ้า 20 เมตร ตัดไปทำชุด 6.5 เมตร เหลือผ้ากี่เมตร?" },
+        { ans: 66.5,  text: "ถังน้ำมีน้ำ 100 ลิตร ใช้รดน้ำต้นไม้ไป 33.5 ลิตร เหลือน้ำในถังกี่ลิตร?" },
+        { ans: 994.2, text: "พ่อมีเงิน 1,000 บาท ซื้อของไป 5.8 บาท เหลือเงินกี่บาท?" },
+      ],
+      muldiv: [
+        { ans: 0.063, text: "กล่องหนึ่งบรรจุของหนัก 0.09 กิโลกรัม มีของใส่อยู่ 0.7 เท่าของความจุ ของในกล่องหนักกี่กิโลกรัม?" },
+        { ans: 0.25,  text: "มีผ้า 0.5 เมตร ตัดออกครึ่งหนึ่งเพื่อทำงานฝีมือ จะได้ผ้ากี่เมตร?" },
+        { ans: 0.35,  text: "แป้งถุงหนึ่งหนัก 0.7 กิโลกรัม ใช้แป้งไปครึ่งหนึ่งในการทำขนม ใช้แป้งไปกี่กิโลกรัม?" },
+        { ans: 0.5,   text: "น้ำผลไม้ 2.5 ลิตร แบ่งใส่แก้ว 5 ใบเท่าๆ กัน แต่ละใบมีน้ำผลไม้กี่ลิตร?" },
+        { ans: 0.79,  text: "ซื้อแอปเปิ้ล 10 ลูก รวมน้ำหนักทั้งหมด 7.9 กิโลกรัม น้ำหนักเฉลี่ยต่อลูกเท่ากับกี่กิโลกรัม?" },
+        { ans: 0.96,  text: "มีน้ำมะนาว 4.8 ลิตร แบ่งออกเป็น 5 ขวดเท่าๆ กัน แต่ละขวดมีน้ำมะนาวกี่ลิตร?" },
+        { ans: 1.111, text: "เชือกยาว 3.333 เมตร ตัดออกเป็น 3 เส้นยาวเท่ากัน แต่ละเส้นยาวกี่เมตร?" },
+        { ans: 1.25,  text: "ซื้อเชือก 5 เมตร แบ่งออกเป็น 4 ท่อนยาวเท่ากัน แต่ละท่อนยาวกี่เมตร?" },
+        { ans: 2.97,  text: "ซื้อขนม 3 ถุง ถุงละ 0.99 บาท จ่ายเงินทั้งหมดกี่บาท?" },
+        { ans: 3.08,  text: "ซื้อผลไม้ 4 กิโลกรัม กิโลกรัมละ 0.77 บาท จ่ายเงินทั้งหมดกี่บาท?" },
+        { ans: 6.64,  text: "ซื้อของตกแต่ง 8 ชิ้น ชิ้นละ 0.83 บาท จ่ายเงินทั้งหมดกี่บาท?" },
+        { ans: 7.25,  text: "สายไฟยาว 29 เมตร ตัดออกเป็น 4 ท่อนยาวเท่ากัน แต่ละท่อนยาวกี่เมตร?" },
+        { ans: 13.5,  text: "รดน้ำต้นไม้ 5 ต้น ต้นละ 2.7 ลิตร ใช้น้ำทั้งหมดกี่ลิตร?" },
+        { ans: 66.5,  text: "ซื้อผ้า 5 เมตร ราคาเมตรละ 13.3 บาท จ่ายเงินทั้งหมดกี่บาท?" },
+        { ans: 994.2, text: "เก็บข้าวได้ 497.1 กิโลกรัม วันรุ่งขึ้นเก็บได้เท่ากันอีก เก็บข้าวได้ทั้งหมดกี่กิโลกรัม?" },
+      ]
+    };
+
+    let mode = 'addsub';
+    let queue = [];
+    let current = null;
+    let showAns = false;
+    let calledNums = new Set();
+    let calledCount = 0;
+
+    function switchMode(m) {
+      mode = m;
+      document.getElementById('tab-addsub').classList.toggle('active', m === 'addsub');
+      document.getElementById('tab-muldiv').classList.toggle('active', m === 'muldiv');
+      resetGame();
+    }
+
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+    }
+
+    function resetGame() {
+      queue = [...PROBLEMS[mode]];
+      shuffle(queue);
+      current = null;
+      showAns = false;
+      calledNums = new Set();
+      calledCount = 0;
+      document.getElementById('btn-reveal').style.display = 'none';
+      document.getElementById('problem-card').classList.remove('has-problem');
+      document.getElementById('problem-card').innerHTML = `
+        <div class="empty-state">
+          <span class="icon">🃏</span>
+          กดปุ่ม "สุ่มโจทย์" เพื่อเริ่มเกม
+        </div>`;
+      updateStats();
+      renderGrid();
+    }
+
+    function drawProblem() {
+      if (queue.length === 0) {
+        document.getElementById('problem-card').classList.remove('has-problem');
+        document.getElementById('problem-card').innerHTML = `
+          <div class="finish-state">
+            <span class="icon">🏆</span>
+            <p>ใช้โจทย์ครบทุกข้อแล้ว!<br>กดปุ่ม "เริ่มใหม่" เพื่อเล่นอีกรอบ</p>
+          </div>`;
+        document.getElementById('btn-reveal').style.display = 'none';
+        return;
+      }
+      current = queue.pop();
+      showAns = false;
+      calledCount++;
+      calledNums.add(current.ans);
+      renderProblem();
+      const btn = document.getElementById('btn-reveal');
+      btn.style.display = '';
+      btn.textContent = '👁 เฉลย';
+      updateStats();
+      renderGrid();
+    }
+
+    function renderProblem() {
+      if (!current) return;
+      const total = PROBLEMS[mode].length;
+      const no = total - queue.length;
+      document.getElementById('problem-card').classList.add('has-problem');
+      document.getElementById('problem-card').innerHTML = `
+        <div class="problem-num">โจทย์ที่ ${no} จาก ${total}</div>
+        <div class="problem-text">${current.text}</div>
+        <div class="answer-row">
+          <span class="answer-label">คำตอบ :</span>
+          ${showAns
+            ? `<span class="answer-value">${current.ans}</span>`
+            : `<span class="answer-hidden">• • •</span>`}
+        </div>`;
+    }
+
+    function toggleAnswer() {
+      if (!current) return;
+      showAns = !showAns;
+      renderProblem();
+      document.getElementById('btn-reveal').textContent = showAns ? '🙈 ซ่อนคำตอบ' : '👁 เฉลย';
+    }
+
+    function updateStats() {
+      const total = PROBLEMS[mode].length;
+      document.getElementById('stat-called').textContent = calledCount;
+      document.getElementById('stat-nums').textContent = `${calledNums.size}/15`;
+      document.getElementById('stat-remain').textContent = queue.length;
+      document.getElementById('progress').style.width = ((calledCount / total) * 100) + '%';
+    }
+
+    function renderGrid() {
+      document.getElementById('num-grid').innerHTML = NUMS.map(n => {
+        const on = calledNums.has(n);
+        return `<span class="num-chip ${on ? 'called' : ''}" onclick="toggleNum(${n})">${n}</span>`;
+      }).join('');
+    }
+
+    function toggleNum(n) {
+      if (calledNums.has(n)) calledNums.delete(n);
+      else calledNums.add(n);
+      document.getElementById('stat-nums').textContent = `${calledNums.size}/15`;
+      renderGrid();
+    }
+
+    resetGame();
+  </script>
+</body>
+</html>
